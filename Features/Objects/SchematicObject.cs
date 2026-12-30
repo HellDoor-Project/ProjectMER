@@ -1,4 +1,5 @@
 using AdminToys;
+using ApiLib.Audio;
 using InventorySystem.Items.Pickups;
 using LabApi.Events.Arguments.PlayerEvents;
 using LabApi.Events.Handlers;
@@ -9,7 +10,6 @@ using ProjectMER.Events.Handlers;
 using ProjectMER.Features.Actions;
 using ProjectMER.Features.ClientSideToys;
 using ProjectMER.Features.Enums;
-using ProjectMER.Features.Serializable;
 using ProjectMER.Features.Serializable.Schematics;
 using ProjectMER.Features.Serializable.Schematics.CustomScripts;
 using UnityEngine;
@@ -152,6 +152,13 @@ public class SchematicObject : MonoBehaviour
 		AddRigidbodies();
 		AddAnimators();
 		
+		foreach (var kvp in AudioPlayerSettingsByObjectId)
+		{
+			if (!ObjectFromId.TryGetValue(kvp.Key, out var targetTransform))
+				continue;
+			AudioManager.RegisterSchematicAudioHandler(targetTransform, kvp.Value);
+		}
+		
 		Timing.CallDelayed(0.3f, () =>
 		{
 			foreach (var playerBlockers in transform.GetComponentsInChildren<PlayerBlockerObject>())
@@ -227,6 +234,13 @@ public class SchematicObject : MonoBehaviour
 		AddRigidbodies();
 		AddAnimators();
 
+		foreach (var kvp in AudioPlayerSettingsByObjectId)
+		{
+			if (!ObjectFromId.TryGetValue(kvp.Key, out var targetTransform))
+				continue;
+			AudioManager.RegisterSchematicAudioHandler(targetTransform, kvp.Value);
+		}
+		
 		await Awaitable.WaitForSecondsAsync(0.3f, destroyCancellationToken);
 		if (destroyCancellationToken.IsCancellationRequested)
 		{

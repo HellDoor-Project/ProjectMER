@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using AdminToys;
+using ApiLib.Audio;
 using Footprinting;
 using Interactables.Interobjects.DoorUtils;
 using InventorySystem.Items.Firearms.Attachments;

@@ -42,6 +42,7 @@ public class MapEditorParentCommand : ParentCommand
 		RegisterCommand(new Modify());
 
 		RegisterCommand(new Create());
+		RegisterCommand(new CreateSync());
 		RegisterCommand(new Delete());
 		RegisterCommand(new Select());
 	}

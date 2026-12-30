@@ -1,5 +1,6 @@
 using System.Globalization;
 using AdminToys;
+using ApiLib.Audio;
 using Interactables.Interobjects.DoorUtils;
 using LabApi.Features.Wrappers;
 using MapGeneration;
@@ -18,8 +19,6 @@ namespace ProjectMER.Features.Objects;
 
 public sealed class ActionEventHostObject
 {
-    public static Action<SchematicObject, ActionGame> OnAudioAction;
-    
     public ActionEventHostObject(SchematicObject schematic, int hostObjectId)
     {
         _schematic = schematic;
@@ -232,7 +231,7 @@ public sealed class ActionEventHostObject
 
         if (action.BlockType == BlockType.AudioPlayer)
         {
-            OnAudioAction?.Invoke(_schematic, action);
+            AudioManager.OnSchematicAudioAction(targetTransform, action.Param, action.Value);
             return;
         }
 

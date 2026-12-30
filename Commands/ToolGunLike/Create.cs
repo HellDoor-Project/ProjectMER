@@ -103,7 +103,7 @@ public class Create : ICommand
 		}
 
 		_ = ToolGunHandler.AsyncCreateObject(position, ToolGunObjectType.Schematic, objectName);
-		response = $"{objectName} начала спавнится, ожидайте";
+		response = $"{objectName} создана успешно";
 		return true;
 	}
 
